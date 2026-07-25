@@ -1,0 +1,12 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    io.github.imecuadorian: INFO
+    org.springframework.security: INFO
+

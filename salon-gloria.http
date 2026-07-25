@@ -1,0 +1,136 @@
+@baseUrl = http://localhost:8080
+@productoId = 20000000-0000-0000-0000-000000000001
+@clienteId = 10000000-0000-0000-0000-000000000001
+
+### Login (guarda automáticamente el token)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "Admin123*"
+}
+
+> {%
+    client.global.set("auth_token", response.body.accessToken);
+%}
+
+### Clientes activos
+GET {{baseUrl}}/api/clientes
+Authorization: Bearer {{auth_token}}
+
+### Buscar clientes
+GET {{baseUrl}}/api/clientes?search=María
+Authorization: Bearer {{auth_token}}
+
+### Consultar cliente
+GET {{baseUrl}}/api/clientes/{{clienteId}}
+Authorization: Bearer {{auth_token}}
+
+### Resumen de clientes
+GET {{baseUrl}}/api/clientes/resumen
+Authorization: Bearer {{auth_token}}
+
+### Crear cliente
+POST {{baseUrl}}/api/clientes
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "nombre": "Daniela",
+  "apellido": "Ruiz",
+  "telefono": "0987654321",
+  "correo": "daniela@example.com",
+  "direccion": "Quito"
+}
+
+### Actualizar cliente
+PUT {{baseUrl}}/api/clientes/{{clienteId}}
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "nombre": "María",
+  "apellido": "López",
+  "telefono": "0991111111",
+  "correo": "maria.actualizada@example.com",
+  "direccion": "Quito"
+}
+
+### Desactivar cliente
+DELETE {{baseUrl}}/api/clientes/{{clienteId}}
+Authorization: Bearer {{auth_token}}
+
+### Productos activos
+GET {{baseUrl}}/api/productos
+Authorization: Bearer {{auth_token}}
+
+### Filtrar productos con stock bajo
+GET {{baseUrl}}/api/productos?stockBajo=true
+Authorization: Bearer {{auth_token}}
+
+### Crear producto
+POST {{baseUrl}}/api/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "nombre": "Mascarilla facial",
+  "descripcion": "Mascarilla hidratante",
+  "precioUnitario": 5.50,
+  "stockInicial": 10,
+  "stockMinimo": 3,
+  "unidadMedida": "unidad"
+}
+
+### Registrar entrada
+POST {{baseUrl}}/api/inventario/movimientos
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "productoId": "{{productoId}}",
+  "tipo": "ENTRADA",
+  "cantidad": 5,
+  "motivo": "Reposición de proveedor"
+}
+
+### Registrar salida
+POST {{baseUrl}}/api/inventario/movimientos
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "productoId": "{{productoId}}",
+  "tipo": "SALIDA",
+  "cantidad": 2,
+  "motivo": "Uso interno"
+}
+
+### Listar movimientos con filtros
+GET {{baseUrl}}/api/inventario/movimientos?tipo=SALIDA&fechaDesde=2026-01-01&fechaHasta=2026-12-31
+Authorization: Bearer {{auth_token}}
+
+### Stock bajo
+GET {{baseUrl}}/api/inventario/stock-bajo
+Authorization: Bearer {{auth_token}}
+
+### Reporte resumen
+GET {{baseUrl}}/api/reportes/resumen
+Authorization: Bearer {{auth_token}}
+
+### Reporte de clientes
+GET {{baseUrl}}/api/reportes/clientes
+Authorization: Bearer {{auth_token}}
+
+### Reporte de inventario
+GET {{baseUrl}}/api/reportes/inventario?fechaDesde=2026-01-01&fechaHasta=2026-12-31
+Authorization: Bearer {{auth_token}}
+
+### Reporte detallado de stock bajo
+GET {{baseUrl}}/api/reportes/productos-stock-bajo
+Authorization: Bearer {{auth_token}}
+
+### Debe responder 401
+GET {{baseUrl}}/api/clientes
+
