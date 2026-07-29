@@ -13,6 +13,7 @@ import io.github.imecuadorian.reporte.dto.ClientesReporteResponse;
 import io.github.imecuadorian.reporte.dto.InventarioReporteResponse;
 import io.github.imecuadorian.reporte.dto.ProductoStockBajoResponse;
 import io.github.imecuadorian.reporte.dto.ResumenReporteResponse;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -103,7 +104,11 @@ public class ReporteService {
                         : fechaHasta.plusDays(1).atStartOfDay();
 
         List<MovimientoResponse> ultimos = movimientoRepository
-                .findTop10ByOrderByFechaMovimientoDesc()
+                .buscarUltimosPorRango(
+                        desde,
+                        hastaExclusiva,
+                        PageRequest.of(0, 10)
+                )
                 .stream()
                 .map(MovimientoResponse::from)
                 .toList();
